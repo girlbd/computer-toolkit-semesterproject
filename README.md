@@ -40,6 +40,10 @@ staan op het dashboard.
 
 Nog aan te vullen: mijn plan, wat moeilijk was, hoe ik het opgelost heb en wat ik anders zou doen.
 
+## Aansluitschema
+
+Het aansluitschema is gemaakt in Tinkercad. De DHT11-sensor in mijn Arduino-kit ziet er anders uit dan de sensor in Tinkercad. In de tekening stelt de TMP-sensor mijn DHT11 voor. De aansluitingen moeten nog gecontroleerd worden.
+
 ## Bronnen en hulpmiddelen
 
 - Arduino IDE en Node-RED

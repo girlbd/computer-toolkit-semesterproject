@@ -1,0 +1,704 @@
+[
+    {
+        "id": "d1c5e8679227e729",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "5dbf4367107151f8",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "0b15e175b3d86d96",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "7c5d24959cb8945c",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "2c835cb9f5095aea",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "0b15e175b3d86d96",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "7c5d24959cb8945c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "3451d51489419556",
+        "type": "ui-group",
+        "name": "Dashboard",
+        "page": "2c835cb9f5095aea",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f1e2c65848a90f72",
+        "type": "serial in",
+        "z": "d1c5e8679227e729",
+        "name": "",
+        "serial": "5dbf4367107151f8",
+        "x": 270,
+        "y": 340,
+        "wires": [
+            [
+                "2ec5229a11b6a4a7",
+                "2ef2973f561b1c30",
+                "5531ef46825d0aa3",
+                "73b4f910c84b27d6",
+                "4ca81c3294f59c45"
+            ]
+        ]
+    },
+    {
+        "id": "2ec5229a11b6a4a7",
+        "type": "debug",
+        "z": "d1c5e8679227e729",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "2ef2973f561b1c30",
+        "type": "function",
+        "z": "d1c5e8679227e729",
+        "name": "Temperatuur uitlezen",
+        "func": "// We gebruiken alleen berichten die tekst bevatten\nif (typeof msg.payload !== \"string\") {\n    return null;\n}\n\n// Zoek de temperatuur in de tekst\nlet resultaat = msg.payload.match(\n    /Temperatuur:\\s*(-?\\d+(?:\\.\\d+)?)/\n);\n\n// Negeer berichten zonder temperatuur\nif (resultaat === null) {\n    return null;\n}\n\n// Geef het getal door aan de meter en grafiek\nmsg.payload = Number(resultaat[1]);\nmsg.topic = \"Temperatuur\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 380,
+        "wires": [
+            [
+                "954beba7325095b7",
+                "bf0e982b24ec7207",
+                "15a410beb018a3c2",
+                "b93bc08d678ee3f6",
+                "0b528018468e6160"
+            ]
+        ]
+    },
+    {
+        "id": "954beba7325095b7",
+        "type": "ui-chart",
+        "z": "d1c5e8679227e729",
+        "group": "3451d51489419556",
+        "name": "Temperatuurgrafiek",
+        "label": "Temperatuur",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 850,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5908ba800760ca49",
+        "type": "ui-gauge",
+        "z": "d1c5e8679227e729",
+        "name": "Temperatuur",
+        "group": "3451d51489419556",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperatuur",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "40",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1270,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5531ef46825d0aa3",
+        "type": "function",
+        "z": "d1c5e8679227e729",
+        "name": "Luchtvochtigheid uitlezen",
+        "func": "if (typeof msg.payload !== \"string\") {\n    return null;\n}\n\nlet resultaat = msg.payload.match(\n    /Luchtvochtigheid:\\s*(\\d+(?:\\.\\d+)?)/\n);\n\nif (resultaat === null) {\n    return null;\n}\n\nmsg.payload = Number(resultaat[1]);\nmsg.topic = \"Luchtvochtigheid\";\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 540,
+        "wires": [
+            [
+                "ea38b132a3c11bb1"
+            ]
+        ]
+    },
+    {
+        "id": "39626a60f33e7da1",
+        "type": "ui-gauge",
+        "z": "d1c5e8679227e729",
+        "name": "Luchtvochtigheid",
+        "group": "3451d51489419556",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Luchtvochtigheid",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 990,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ea38b132a3c11bb1",
+        "type": "ui-chart",
+        "z": "d1c5e8679227e729",
+        "group": "3451d51489419556",
+        "name": "Luchtvochtigheidgrafiek",
+        "label": "Luchtvochtigheid",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 710,
+        "y": 540,
+        "wires": [
+            [
+                "39626a60f33e7da1"
+            ]
+        ]
+    },
+    {
+        "id": "bf0e982b24ec7207",
+        "type": "switch",
+        "z": "d1c5e8679227e729",
+        "name": "Temperatuur waarschuwing",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "10",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 920,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0eeca1a03c27683e",
+        "type": "debug",
+        "z": "d1c5e8679227e729",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1720,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "15a410beb018a3c2",
+        "type": "function",
+        "z": "d1c5e8679227e729",
+        "name": "Waarschuwingstekst",
+        "func": "if (msg.payload > 25) {\n    msg.payload = \"Waarschuwing: de temperatuur is hoger dan 25 °C!\";\n} else {\n    msg.payload = \"Temperatuur is normaal.\";\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1220,
+        "y": 380,
+        "wires": [
+            [
+                "0ce0e9eaf75a9a19"
+            ]
+        ]
+    },
+    {
+        "id": "0ce0e9eaf75a9a19",
+        "type": "ui-text",
+        "z": "d1c5e8679227e729",
+        "group": "3451d51489419556",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Waarschuwing dashboard",
+        "label": "Temperatuurwaarschuwing",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1490,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "b93bc08d678ee3f6",
+        "type": "function",
+        "z": "d1c5e8679227e729",
+        "name": "Hoogste temperatuur",
+        "func": "let hoogste = context.get(\"hoogste\");\n\nif (hoogste === undefined || msg.payload > hoogste) {\n    hoogste = msg.payload;\n    context.set(\"hoogste\", hoogste);\n}\n\nmsg.payload = hoogste;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1380,
+        "y": 480,
+        "wires": [
+            [
+                "59d94a75cf2be52a"
+            ]
+        ]
+    },
+    {
+        "id": "59d94a75cf2be52a",
+        "type": "ui-text",
+        "z": "d1c5e8679227e729",
+        "group": "3451d51489419556",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Hoogste temperatuur",
+        "label": "Hoogste temperatuur (°C)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1680,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "0b528018468e6160",
+        "type": "function",
+        "z": "d1c5e8679227e729",
+        "name": "Gemiddelde temperatuur",
+        "func": "let totaal = context.get(\"totaal\") || 0;\nlet aantal = context.get(\"aantal\") || 0;\n\ntotaal = totaal + msg.payload;\naantal = aantal + 1;\n\ncontext.set(\"totaal\", totaal);\ncontext.set(\"aantal\", aantal);\n\nmsg.payload = Number((totaal / aantal).toFixed(1));\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1490,
+        "y": 540,
+        "wires": [
+            [
+                "5100dff955cce93c"
+            ]
+        ]
+    },
+    {
+        "id": "5100dff955cce93c",
+        "type": "ui-text",
+        "z": "d1c5e8679227e729",
+        "group": "3451d51489419556",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Gemiddelde temperatuur",
+        "label": "Gemiddelde temperatuur (°C)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1770,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "73b4f910c84b27d6",
+        "type": "function",
+        "z": "d1c5e8679227e729",
+        "name": "Draaiknop uitlezen",
+        "func": "let tekst = String(msg.payload);\nlet resultaat = tekst.match(/Draaiknop:\\s*(\\d+)/);\n\nif (resultaat === null) {\n    return null;\n}\n\nmsg.payload = Number(resultaat[1]);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 950,
+        "y": 320,
+        "wires": [
+            [
+                "66b2621a25743f20"
+            ]
+        ]
+    },
+    {
+        "id": "66b2621a25743f20",
+        "type": "ui-text",
+        "z": "d1c5e8679227e729",
+        "group": "3451d51489419556",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Draaiknop",
+        "label": "Draaiknop (0–1023)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1190,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "4ca81c3294f59c45",
+        "type": "function",
+        "z": "d1c5e8679227e729",
+        "name": "Ledwaarde uitlezen",
+        "func": "let tekst = String(msg.payload);\nlet resultaat = tekst.match(/Led:\\s*(\\d+)/);\n\nif (resultaat === null) {\n    return null;\n}\n\nmsg.payload = Number(resultaat[1]);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 220,
+        "wires": [
+            [
+                "501ebbd42d47e293"
+            ]
+        ]
+    },
+    {
+        "id": "501ebbd42d47e293",
+        "type": "ui-text",
+        "z": "d1c5e8679227e729",
+        "group": "3451d51489419556",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Ledwaarde",
+        "label": "Ledwaarde (0–255)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 910,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "cb936c8c22868dac",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]

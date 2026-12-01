@@ -130,10 +130,7 @@
         "wires": [
             [
                 "2ec5229a11b6a4a7",
-                "2ef2973f561b1c30",
-                "5531ef46825d0aa3",
-                "73b4f910c84b27d6",
-                "4ca81c3294f59c45"
+                "ab903e3dd5b93310"
             ]
         ]
     },
@@ -150,8 +147,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 760,
-        "y": 280,
+        "x": 720,
+        "y": 240,
         "wires": []
     },
     {
@@ -235,8 +232,8 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 850,
-        "y": 460,
+        "x": 910,
+        "y": 480,
         "wires": [
             []
         ]
@@ -307,8 +304,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 390,
-        "y": 540,
+        "x": 210,
+        "y": 560,
         "wires": [
             [
                 "ea38b132a3c11bb1"
@@ -450,8 +447,8 @@
         "checkall": "true",
         "repair": false,
         "outputs": 1,
-        "x": 920,
-        "y": 380,
+        "x": 980,
+        "y": 360,
         "wires": [
             []
         ]
@@ -469,8 +466,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1720,
-        "y": 380,
+        "x": 640,
+        "y": 580,
         "wires": []
     },
     {
@@ -486,7 +483,7 @@
         "finalize": "",
         "libs": [],
         "x": 1220,
-        "y": 380,
+        "y": 400,
         "wires": [
             [
                 "0ce0e9eaf75a9a19"
@@ -617,8 +614,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 950,
-        "y": 320,
+        "x": 930,
+        "y": 280,
         "wires": [
             [
                 "66b2621a25743f20"
@@ -661,11 +658,12 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 670,
-        "y": 220,
+        "x": 490,
+        "y": 160,
         "wires": [
             [
-                "501ebbd42d47e293"
+                "501ebbd42d47e293",
+                "ab903e3dd5b93310"
             ]
         ]
     },
@@ -689,12 +687,81 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 910,
-        "y": 220,
+        "x": 950,
+        "y": 160,
         "wires": []
     },
     {
-        "id": "ee051e97ca01b302",
+        "id": "ab903e3dd5b93310",
+        "type": "function",
+        "z": "d1c5e8679227e729",
+        "name": "Bericht controleren",
+        "func": "// Controleer of het bericht tekst is\nif (typeof msg.payload !== \"string\") {\n    return null;\n}\n\n// Controleer de volledige vorm van het bericht\nlet patroon = /^Temperatuur:\\s*(-?\\d+(?:\\.\\d+)?)\\s*C\\s*\\|\\s*Luchtvochtigheid:\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*\\|\\s*Draaiknop:\\s*(\\d+)\\s*\\|\\s*Led:\\s*(\\d+)\\s*$/;\n\nlet resultaat = msg.payload.trim().match(patroon);\n\n// Stop als het bericht niet klopt\nif (resultaat === null) {\n    return null;\n}\n\n// Controleer of de waarden binnen hun bereik liggen\nlet vochtigheid = Number(resultaat[2]);\nlet draaiknop = Number(resultaat[3]);\nlet led = Number(resultaat[4]);\n\nif (vochtigheid > 100 || draaiknop > 1023 || led > 255) {\n    return null;\n}\n\n// Geef het geldige bericht door\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 480,
+        "wires": [
+            [
+                "2ef2973f561b1c30",
+                "73b4f910c84b27d6",
+                "4ca81c3294f59c45",
+                "5531ef46825d0aa3",
+                "6829f30201d976a2"
+            ]
+        ]
+    },
+    {
+        "id": "2879003b68a87b2a",
+        "type": "inject",
+        "z": "d1c5e8679227e729",
+        "name": "Test fout bericht",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Dit is een fout bericht",
+        "payloadType": "str",
+        "x": 440,
+        "y": 600,
+        "wires": [
+            [
+                "ab903e3dd5b93310",
+                "0eeca1a03c27683e"
+            ]
+        ]
+    },
+    {
+        "id": "6829f30201d976a2",
+        "type": "debug",
+        "z": "d1c5e8679227e729",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "c0fd5eb5466e78c8",
         "type": "global-config",
         "env": [],
         "modules": {
@@ -703,6 +770,3 @@
         }
     }
 ]
-                
-     
-     

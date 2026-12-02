@@ -27,6 +27,12 @@ De Arduino leest de draaiknop met ´analogRead()`. De waarde ligt tussen 0 1023.
 Met ´map()´ wordt die waarde omgezet naar 0-255 om de helderheid van de led te regelen. Beide waarden
 staan op het dashboard.
 
+## Statistieken
+
+Het dashboard toont de hoogste en gemiddelde temperatuur van de ontvangen metingen.
+
+De hoogste temperatuur laat zien hoe warm het tijdens de metingen is geworden. De gemiddelde temperatuur geeft een beeld van de temperatuur over alle ontvangen metingen.
+
 ## Opstarten
 
 1. Open de Arduino-sketch in de map `arduino`.
@@ -38,7 +44,13 @@ staan op het dashboard.
 
 ## Proces en reflectie
 
-Nog aan te vullen: mijn plan, wat moeilijk was, hoe ik het opgelost heb en wat ik anders zou doen.
+Mijn plan was om een project te maken dat de temperatuur en luchtvochtigheid meet en op een dashboard toont. Ik wilde ook een potentiometer gebruiken om de helderheid van een led te regelen.
+
+Tijdens het maken werkte mijn opstelling eerst niet. Ik heb verschillende keren geprobeerd om het probleem te vinden. Uiteindelijk merkte ik dat de kabels niet stevig genoeg in het breadboard zaten en loskwamen.
+
+Ik heb nieuwe, stevigere kabels besteld. Toen ik die gebruikte, bleven de verbindingen goed zitten en werkte de opstelling.
+
+Een volgende keer zou ik graag een andere, moeilijkere sensor kiezen om meer bij te leren.
 
 ## Aansluitschema
 

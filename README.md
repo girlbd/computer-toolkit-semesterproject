@@ -42,6 +42,7 @@ De hoogste temperatuur laat zien hoe warm het tijdens de metingen is geworden. D
 5. Controleer de seriële poort en gebruik 9600 baud.
 6. Open het dashboard.
 
+
 ## Proces en reflectie
 
 Mijn plan was om een project te maken dat de temperatuur en luchtvochtigheid meet en op een dashboard toont. Ik wilde ook een potentiometer gebruiken om de helderheid van een led te regelen.
@@ -50,7 +51,10 @@ Tijdens het maken werkte mijn opstelling eerst niet. Ik heb verschillende keren 
 
 Ik heb nieuwe, stevigere kabels besteld. Toen ik die gebruikte, bleven de verbindingen goed zitten en werkte de opstelling.
 
+Later kreeg ik geen metingen meer van de DHT11-sensor. Ik heb een nieuwe sensor gekocht en daarna werkte mijn project weer.
+
 Een volgende keer zou ik graag een andere, moeilijkere sensor kiezen om meer bij te leren.
+
 
 ## Aansluitschema
 

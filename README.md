@@ -39,9 +39,8 @@ De hoogste temperatuur laat zien hoe warm het tijdens de metingen is geworden. D
 2. Installeer de DHT-bibliotheek en upload de sketch naar de Arduino.
 3. Sluit de Serial Monitor.
 4. Start Node-RED en importeer indien nodig `node-red/flows.json`.
-5. Controleer de seriële poort en gebruik 9600 baud.
-6. Open het dashboard.
-
+5. Controleer de seriële poort en gebruik 9600 baud.  
+6. Open het dashboard via http://127.0.0.1:1880/dashboard/page1.
 
 ## Proces en reflectie
 
